@@ -3,11 +3,14 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #1d1d1b;
+      fill: #1d1d1b;
+      @media (prefers-color-scheme: dark) {
+        fill: #FFFFFF;
+      }
       }
 
       .cls-2 {
-        fill: none;
+      fill: none;
       }
     </style>
   </defs>

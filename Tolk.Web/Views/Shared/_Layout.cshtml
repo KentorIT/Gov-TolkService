@@ -31,7 +31,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@Options.Value.Env.DisplayName @ViewData["Title"] - Tolk.Web</title>
     <link rel="stylesheet" href="~/lib/bootstrap-datepicker/bootstrap-datepicker3.min.css" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
         <link rel="stylesheet" href="~/lib/select2/dist/css/select2.css" />
@@ -63,7 +63,7 @@
                     </button>
                     <div class="navbar-header">
                         <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand">
-                                <img class="logo-navbar" src="~/images/SIC_logo_original_pos.png" alt="Till start - @Constants.SystemName" />
+                            <img class="logo-navbar" src="~/images/SIC_logo_original_pos.png" alt="Till start - @Constants.SystemName" />
                             @if (!string.IsNullOrEmpty(Options.Value.Env.Name))
                             {
                                 <span class="environment-banner" style="@envBackColor @Options.Value.Env.Foreground">@Options.Value.Env.Name</span>
@@ -170,11 +170,11 @@
                                     <li><a class="submenu" asp-area="" asp-controller="Faq" asp-action="List">FAQ - Vanliga frågor</a></li>
                                     <li><a class="submenu" asp-area="" asp-controller="Contract" asp-action="List">Ramavtal</a></li>
                                     <li><a class="submenu" asp-area="" asp-controller="Email" asp-action="List">E-postmeddelanden</a></li>
-                                    <li><a class="submenu" asp-area="" asp-controller="Peppol" asp-action="List">Peppolmeddelanden</a></li>                                    
+                                    <li><a class="submenu" asp-area="" asp-controller="Peppol" asp-action="List">Peppolmeddelanden</a></li>
                                     @if (User.IsInRole(Roles.ApplicationAdministrator))
                                     {
                                         <li><a class="submenu" asp-area="" asp-controller="Language" asp-action="Index">Språk</a></li>
-                                        <li><a class="submenu" asp-area="" asp-controller="Home" asp-action="status" asp-all-route-data="@(new Dictionary<string, string>{{ "showDetails", "true" }})">Systemstatus</a></li>
+                                        <li><a class="submenu" asp-area="" asp-controller="Home" asp-action="status" asp-all-route-data="@(new Dictionary<string, string> { { "showDetails", "true" } })">Systemstatus</a></li>
                                         <li><a class="submenu" asp-area="" asp-controller="Webhook" asp-action="List">Webhooks</a></li>
                                         <li><a class="submenu" asp-area="" asp-controller="StandardBusinessDocument" asp-action="List">Order agreements</a></li>
                                         <li><a class="submenu" asp-area="" asp-controller="Administration" asp-action="ListOptions">Systeminställngar</a></li>
@@ -251,7 +251,7 @@
                                     if (User.IsInRole(Roles.ApplicationAdministrator))
                                     {
                                         <li class="hidden-xs visible-sm hidden-md hidden-lg"><a class="submenu" asp-area="" asp-controller="Language" asp-action="Index">Språk</a></li>
-                                        <li class="hidden-xs visible-sm hidden-md hidden-lg"><a class="submenu" asp-area="" asp-controller="Home" asp-action="status" asp-all-route-data="@(new Dictionary<string, string>{{ "showDetails", "true" }})">Systemstatus</a></li>
+                                        <li class="hidden-xs visible-sm hidden-md hidden-lg"><a class="submenu" asp-area="" asp-controller="Home" asp-action="status" asp-all-route-data="@(new Dictionary<string, string> { { "showDetails", "true" } })">Systemstatus</a></li>
                                         <li class="hidden-xs visible-sm hidden-md hidden-lg"><a class="submenu" asp-area="" asp-controller="Webhook" asp-action="List">Webhooks</a></li>
                                         <li class="hidden-xs visible-sm hidden-md hidden-lg"><a class="submenu" asp-area="" asp-controller="Peppol" asp-action="List">Peppolmeddelanden</a></li>
                                         <li class="hidden-xs visible-sm hidden-md hidden-lg"><a class="submenu" asp-area="" asp-controller="Administration" asp-action="ListOptions">Systeminställngar</a></li>
@@ -270,145 +270,145 @@
                                     </form>
                                 </li>
                             </ul>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <div role="main" class="container body-content col-md-10">
-            <div class="page page-shadow">
-                @RenderBody()
-            </div>
-            <br />
-        </div>
-        <footer>
-            <div class="row kamk-footer">
-                <div class="col-sm-10 center-content maxwidth">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="kamk-footer-heading">Avropstjänst för tolkar</div>
-                            <a href="@Options.Value.ExternalLinks.CurrentInfo" target="_blank">Aktuell information</a><br />
-                            <a asp-area="" asp-controller="Contract" asp-action="Index">Om ramavtalet</a><br />
-                            @if (!string.IsNullOrWhiteSpace(userManual))
-                            {
-                                <a href=@userManual target="_blank">Användarmanual</a><br />
-                            }
-                            else
-                            {
-                                <a asp-area="" asp-controller="Home" asp-action="UserManual">Användarmanualer</a><br />
-                            }
-                            <a asp-area="" asp-controller="Faq" asp-action="Faqs">Frågor &amp; svar</a><br />
-                            <a asp-area="" asp-controller="Home" asp-action="About">Om applikationen</a><br />
-                        </div>
-                        <div class="col-md-4">
-                            <div class="kamk-footer-heading">Om oss</div>
-                            <a href="@Options.Value.ExternalLinks.GovernmentalCentralPurchasing" target="_blank">Statens inköpscentral</a><br />
-                            <a href="@Options.Value.ExternalLinks.GoodInterpreterPractice" target="_blank">God tolksed</a><br />
-                            @if(CacheService.CurrentOrLatestFrameworkAgreement.IsActive)
-                            {
-                                <a href="@Options.Value.ExternalLinks.ActiveAgreementInfo" target="_blank">Ramavtal för tolkförmedlingstjänster</a><br />
-                            }
-                            else
-                            {
-                                <a href="@Options.Value.ExternalLinks.NoActiveAgreementInfo" target="_blank">Ramavtal för tolkförmedlingstjänster</a><br />
-                            }
-                            <a href="@Options.Value.ExternalLinks.RegistryOfInterpreters" target="_blank">Kammarkollegiets tolkregister</a><br />
-                            <a href="@Options.Value.ExternalLinks.TermsOfUse" target="_blank">Användarvillkor</a>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="kamk-footer-heading">Service Desk</div>
-                            Telefon: @Options.Value.Support.SupportPhone<br />
-                            <a href="mailto:@Options.Value.Support.FirstLineEmail">Skicka e-post</a><br />
-                            Öppettider: 07:00-18:00
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            &copy; 2018-@(((TimeTravelClock)Clock).SwedenNow.Year) - Kammarkollegiet
-                            <small>(Version @GitHelper.Version)</small>
-                            <input type="hidden" id="now" data-timetravel-milliseconds="@(((TimeTravelClock)Clock).TimeTravelTicks / 10000)" />
-                        </div>
-                        @await Html.PartialAsync("_Impersonation", new ImpersonationViewModel())
-                    </div>
-                    @if (Options.Value.EnableTimeTravel)
-                    {
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <span id="now_display"></span>
-                            </div>
-                            <div class="col-sm-8">
-                                @await Html.PartialAsync("_TimeTravelPartial")
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
-            <div class="row kamk-footer-logo">
-                <div class="center-content">
-                        <img class="padding-top-10 footer-logo-img" src="~/images/SIC_logo_centrerad_neg.png" alt="Logotyp footer Statens inköpscentral" />
-                </div>
-            </div>
-        </footer>
-    }
-    else
-    {
-        <div class="login">
-            <div class="login-padding-top">
-            </div>
-            <div class="container body-content col-sm-10">
-                <div class="row">
-                    <div class="login-div-logo col-sm-4">
-                            <img class="logo-login" src="~/images/SIC_logo_original_neg.png" alt="Logotyp Statens inköpscentral" />
+                        </ul>
                     </div>
                 </div>
-                @RenderBody()
+            </nav>
+            <div role="main" class="container body-content col-md-10">
+                <div class="page page-shadow">
+                    @RenderBody()
+                </div>
                 <br />
             </div>
-        </div>
-    }
-    @*<script type="text/javascript">tolkBaseUrl = "@Url.Content("~")"</script>*@
-    <script type="text/javascript">tolkBaseUrl = "/"</script>
-    <environment include="Development">
-        <script src="~/lib/jquery/dist/jquery.js"></script>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
-        <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.js"></script>
-        <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.sv.min.js"></script>
-        <script src="~/lib/jquery-sortable/jquery-sortable.js"></script>
-        <script src="~/lib/jquery-areyousure/jquery.are-you-sure.js"></script>
-        <script src="~/lib/jquery-globalize/globalize.js"></script>
-        <script src="~/lib/jquery-globalize/cultures/globalize.culture.sv-SE.js"></script>
-        <script src="~/lib/select2/dist/js/select2.js"></script>
-        <script src="~/lib/selectwoo/selectwoo.js"></script>
-        <script src="~/lib/select2/dist/js/i18n/sv.js"></script>
-        <script src="~/lib/datatables/datatables.js"></script>
-        <script src="~/js/JSDateExtensions.js" asp-append-version="true"></script>
-        <script src="~/js/site.js" asp-append-version="true" charset="UTF-8"></script>
-    </environment>
-    <environment exclude="Development">
-        <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.2.0.min.js"
-                asp-fallback-src="~/lib/jquery/dist/jquery.min.js"
-                asp-fallback-test="window.jQuery"
-                crossorigin="anonymous"
-                integrity="sha384-K+ctZQ+LL8q6tP7I94W+qzQsfRV2a+AfHIi9k8z8l9ggpc8X+Ytst4yBo/hH+8Fk">
-        </script>
-        <script src="https://ajax.aspnetcdn.com/ajax/bootstrap/3.3.7/bootstrap.min.js"
-                asp-fallback-src="~/lib/bootstrap/dist/js/bootstrap.min.js"
-                asp-fallback-test="window.jQuery && window.jQuery.fn && window.jQuery.fn.modal"
-                crossorigin="anonymous"
-                integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa">
-        </script>
-        <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
-        <script src="~/lib/jquery-sortable/jquery-sortable.min.js"></script>
-        <script src="~/lib/jquery-areyousure/jquery.are-you-sure.min.js"></script>
-        <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.sv.min.js"></script>
-        <script src="~/lib/jquery-globalize/globalize.min.js"></script>
-        <script src="~/lib/jquery-globalize/cultures/globalize.culture.sv-SE.min.js"></script>
-        <script src="~/lib/select2/dist/js/select2.min.js"></script>
-        <script src="~/lib/selectwoo/selectwoo.min.js"></script>
-        <script src="~/lib/select2/dist/js/i18n/sv.js"></script>
-        <script src="~/lib/datatables/datatables.min.js"></script>
-        <script src="~/js/JSDateExtensions.min.js" asp-append-version="true"></script>
-        <script src="~/js/site.min.js" asp-append-version="true" charset="UTF-8"></script>
-    </environment>
-    @RenderSection("Scripts", required: false)
-</body>
+            <footer>
+                <div class="row kamk-footer">
+                    <div class="col-sm-10 center-content maxwidth">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="kamk-footer-heading">Avropstjänst för tolkar</div>
+                                <a href="@Options.Value.ExternalLinks.CurrentInfo" target="_blank">Aktuell information</a><br />
+                                <a asp-area="" asp-controller="Contract" asp-action="Index">Om ramavtalet</a><br />
+                                @if (!string.IsNullOrWhiteSpace(userManual))
+                                {
+                                    <a href=@userManual target="_blank">Användarmanual</a><br />
+                                }
+                                else
+                                {
+                                    <a asp-area="" asp-controller="Home" asp-action="UserManual">Användarmanualer</a><br />
+                                }
+                                <a asp-area="" asp-controller="Faq" asp-action="Faqs">Frågor &amp; svar</a><br />
+                                <a asp-area="" asp-controller="Home" asp-action="About">Om applikationen</a><br />
+                            </div>
+                            <div class="col-md-4">
+                                <div class="kamk-footer-heading">Om oss</div>
+                                <a href="@Options.Value.ExternalLinks.GovernmentalCentralPurchasing" target="_blank">Statens inköpscentral</a><br />
+                                <a href="@Options.Value.ExternalLinks.GoodInterpreterPractice" target="_blank">God tolksed</a><br />
+                                @if (CacheService.CurrentOrLatestFrameworkAgreement.IsActive)
+                                {
+                                    <a href="@Options.Value.ExternalLinks.ActiveAgreementInfo" target="_blank">Ramavtal för tolkförmedlingstjänster</a><br />
+                                }
+                                else
+                                {
+                                    <a href="@Options.Value.ExternalLinks.NoActiveAgreementInfo" target="_blank">Ramavtal för tolkförmedlingstjänster</a><br />
+                                }
+                                <a href="@Options.Value.ExternalLinks.RegistryOfInterpreters" target="_blank">Kammarkollegiets tolkregister</a><br />
+                                <a href="@Options.Value.ExternalLinks.TermsOfUse" target="_blank">Användarvillkor</a>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="kamk-footer-heading">Service Desk</div>
+                                Telefon: @Options.Value.Support.SupportPhone<br />
+                                <a href="mailto:@Options.Value.Support.FirstLineEmail">Skicka e-post</a><br />
+                                Öppettider: 07:00-18:00
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                &copy; 2018-@(((TimeTravelClock)Clock).SwedenNow.Year) - Kammarkollegiet
+                                <small>(Version @GitHelper.Version)</small>
+                                <input type="hidden" id="now" data-timetravel-milliseconds="@(((TimeTravelClock)Clock).TimeTravelTicks / 10000)" />
+                            </div>
+                            @await Html.PartialAsync("_Impersonation", new ImpersonationViewModel())
+                        </div>
+                        @if (Options.Value.EnableTimeTravel)
+                        {
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <span id="now_display"></span>
+                                </div>
+                                <div class="col-sm-8">
+                                    @await Html.PartialAsync("_TimeTravelPartial")
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row kamk-footer-logo">
+                    <div class="center-content">
+                        <img class="padding-top-10 footer-logo-img" src="~/images/SIC_logo_centrerad_neg.png" alt="Logotyp footer Statens inköpscentral" />
+                    </div>
+                </div>
+            </footer>
+        }
+    else
+        {
+            <div class="login">
+                <div class="login-padding-top">
+                </div>
+                <div class="container body-content col-sm-10">
+                    <div class="row">
+                        <div class="login-div-logo col-sm-4">
+                            <img class="logo-login" src="~/images/SIC_logo_original_neg.png" alt="Logotyp Statens inköpscentral" />
+                        </div>
+                    </div>
+                    @RenderBody()
+                    <br />
+                </div>
+            </div>
+        }
+        @*<script type="text/javascript">tolkBaseUrl = "@Url.Content("~")"</script>*@
+        <script type="text/javascript">tolkBaseUrl = "/"</script>
+        <environment include="Development">
+            <script src="~/lib/jquery/dist/jquery.js"></script>
+            <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+            <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.js"></script>
+            <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.sv.min.js"></script>
+            <script src="~/lib/jquery-sortable/jquery-sortable.js"></script>
+            <script src="~/lib/jquery-areyousure/jquery.are-you-sure.js"></script>
+            <script src="~/lib/jquery-globalize/globalize.js"></script>
+            <script src="~/lib/jquery-globalize/cultures/globalize.culture.sv-SE.js"></script>
+            <script src="~/lib/select2/dist/js/select2.js"></script>
+            <script src="~/lib/selectwoo/selectwoo.js"></script>
+            <script src="~/lib/select2/dist/js/i18n/sv.js"></script>
+            <script src="~/lib/datatables/datatables.js"></script>
+            <script src="~/js/JSDateExtensions.js" asp-append-version="true"></script>
+            <script src="~/js/site.js" asp-append-version="true" charset="UTF-8"></script>
+        </environment>
+        <environment exclude="Development">
+            <script src="https://ajax.aspnetcdn.com/ajax/jquery/jquery-2.2.0.min.js"
+                    asp-fallback-src="~/lib/jquery/dist/jquery.min.js"
+                    asp-fallback-test="window.jQuery"
+                    crossorigin="anonymous"
+                    integrity="sha384-K+ctZQ+LL8q6tP7I94W+qzQsfRV2a+AfHIi9k8z8l9ggpc8X+Ytst4yBo/hH+8Fk">
+            </script>
+            <script src="https://ajax.aspnetcdn.com/ajax/bootstrap/3.3.7/bootstrap.min.js"
+                    asp-fallback-src="~/lib/bootstrap/dist/js/bootstrap.min.js"
+                    asp-fallback-test="window.jQuery && window.jQuery.fn && window.jQuery.fn.modal"
+                    crossorigin="anonymous"
+                    integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa">
+            </script>
+            <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+            <script src="~/lib/jquery-sortable/jquery-sortable.min.js"></script>
+            <script src="~/lib/jquery-areyousure/jquery.are-you-sure.min.js"></script>
+            <script src="~/lib/bootstrap-datepicker/bootstrap-datepicker.sv.min.js"></script>
+            <script src="~/lib/jquery-globalize/globalize.min.js"></script>
+            <script src="~/lib/jquery-globalize/cultures/globalize.culture.sv-SE.min.js"></script>
+            <script src="~/lib/select2/dist/js/select2.min.js"></script>
+            <script src="~/lib/selectwoo/selectwoo.min.js"></script>
+            <script src="~/lib/select2/dist/js/i18n/sv.js"></script>
+            <script src="~/lib/datatables/datatables.min.js"></script>
+            <script src="~/js/JSDateExtensions.min.js" asp-append-version="true"></script>
+            <script src="~/js/site.min.js" asp-append-version="true" charset="UTF-8"></script>
+        </environment>
+        @RenderSection("Scripts", required: false)
+    </body>
 </html>
