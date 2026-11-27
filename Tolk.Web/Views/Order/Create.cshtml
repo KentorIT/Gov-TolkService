@@ -18,29 +18,29 @@
 @using (Html.BeginForm("Add", "Order", FormMethod.Post))
 {
     @section Scripts {
-    <environment include="Development">
-        <script src="~/js/Files.js" asp-append-version="true"></script>
-        <script src="~/js/Wizard/wizard.js" asp-append-version="true"></script>
-        <script src="~/js/Wizard/validate.js" asp-append-version="true"></script>
-        <script src="~/js/Order/Add.js" asp-append-version="true"></script>
-        <script src="~/js/Order/HandleInterpreterLocations.js" asp-append-version="true"></script>
-        <script src="~/js/OrderRequirements.js" asp-append-version="true"></script>
-    </environment>
-    <environment exclude="Development">
-        <script src="~/js/Files.min.js" asp-append-version="true"></script>
-        <script src="~/js/Order/add.min.js" asp-append-version="true"></script>
-        <script src="~/js/Order/HandleInterpreterLocations.min.js" asp-append-version="true"></script>
-        <script src="~/js/Wizard/wizard.min.js" asp-append-version="true"></script>
-        <script src="~/js/Wizard/validate.min.js" asp-append-version="true"></script>
-        <script src="~/js/OrderRequirements.min.js" asp-append-version="true"></script>
-    </environment>
-    @await Html.PartialAsync("_ValidationScriptsPartial")
+        <environment include="Development">
+            <script src="~/js/Files.js" asp-append-version="true"></script>
+            <script src="~/js/Wizard/wizard.js" asp-append-version="true"></script>
+            <script src="~/js/Wizard/validate.js" asp-append-version="true"></script>
+            <script src="~/js/Order/Add.js" asp-append-version="true"></script>
+            <script src="~/js/Order/HandleInterpreterLocations.js" asp-append-version="true"></script>
+            <script src="~/js/OrderRequirements.js" asp-append-version="true"></script>
+        </environment>
+        <environment exclude="Development">
+            <script src="~/js/Files.min.js" asp-append-version="true"></script>
+            <script src="~/js/Order/add.min.js" asp-append-version="true"></script>
+            <script src="~/js/Order/HandleInterpreterLocations.min.js" asp-append-version="true"></script>
+            <script src="~/js/Wizard/wizard.min.js" asp-append-version="true"></script>
+            <script src="~/js/Wizard/validate.min.js" asp-append-version="true"></script>
+            <script src="~/js/OrderRequirements.min.js" asp-append-version="true"></script>
+        </environment>
+        @await Html.PartialAsync("_ValidationScriptsPartial")
     }
     <div class="wizard row">
         <div class="col-xs-12">
             @*step 1 fill form*@
             <section aria-label="Ny bokning">
-                <div class="wizard-step" data-forward-button-text="Gå vidare ">
+                <div class="wizard-step" data-forward-button-text="Visa nästa förmedling ">
                     @{
                         HelpLinkService.PageName = "myndighet-skapa-bokning/";
                     }
@@ -61,8 +61,10 @@
                             <input type="hidden" asp-for="UserDefaultSettings.OffSiteDesignatedLocationCity" />
                             <input type="hidden" asp-for="UserDefaultSettings.OffSitePhoneContactInformation" />
                             <input type="hidden" asp-for="UserDefaultSettings.OffSiteVideoContactInformation" />
-                            <form-entry asp-for="AssignmentType" asp-items="SelectListService.AssignmentTypes" checked-value="@AssignmentType.Interpretation.ToString()" help-link="@HelpLinkService.GenerateUrl("nybokning_uppdragstyp")" />                            
+                            <form-entry asp-for="AssignmentType" asp-items="SelectListService.AssignmentTypes" checked-value="@AssignmentType.Interpretation.ToString()" help-link="@HelpLinkService.GenerateUrl("nybokning_uppdragstyp")" />
                             <div class="row">
+                                <div class="non-express">
+
                                 <div class="col-sm-4">
                                     <form-entry asp-for="LanguageId" class="collapse in" id="language-panel" type="select" asp-items="SelectListService.Languages" help-link="@HelpLinkService.GenerateUrl("nybokning_sprak")" />
                                     <input id="OtherLanguageId" type="hidden" value="@OrderModel.OtherLanguageId" />
@@ -75,290 +77,318 @@
                                     <form-entry asp-for="Dialect" help-link="@HelpLinkService.GenerateUrl("nybokning_dialekt")" />
                                     <form-entry asp-for="DialectIsRequired" class="requirement-checkbox" />
                                 </div>
+                                </div>
                                 <div class="col-sm-4">
                                     <form-entry asp-for="RegionId" type="select" asp-items="SelectListService.ActiveRegions" help-link="@HelpLinkService.GenerateUrl("nybokning_lan")" />
                                 </div>
                             </div>
-                            @if (Model.FlexibleOrderSettings.UseFlexibleOrders)
-                            {
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <form-entry asp-for="FlexibleOrder" class="flexible-order-part" help-link="@HelpLinkService.GenerateUrl("nybokning_flexibel")" />
-                                        <input type="hidden" asp-for="FlexibleOrderSettings.EarliestStartAtHour" />
-                                        <input type="hidden" asp-for="FlexibleOrderSettings.LatestEndAtHour"/>
-                                        <input type="hidden" asp-for="FlexibleOrderSettings.AllowOnNonWorkdays" />
-                                    </div>
-                                </div>
-                            }
-                            <div class="row">
-                                <div class="order-datepicker @orderTimeClass col-sm-12">
-                                    <form-entry asp-for="SplitTimeRange" class="date-and-time-part" help-link="@HelpLinkService.GenerateUrl("nybokning_start_sluttid")" />
-
-                                    @if (enableOrderGroups)
-                                    {
-                                        <form-entry asp-for="ExtraInterpreter" class="extra-interpreter-part" help-link="@HelpLinkService.GenerateUrl("nybokning_sammanhallen")" />
-                                    }
-                                    @if (Model.FlexibleOrderSettings.UseFlexibleOrders)
-                                    {
-                                        <form-entry asp-for="ExpectedLength" class="expected-length-part d-none" />
-                                    }
-                                </div>
-                                <div id="mealbreak-included" class="col-sm-12 d-none">
-                                    <form-entry asp-for="MealBreakIncluded" help-link="@HelpLinkService.GenerateUrl("nybokning_maltidspaus")" />
-                                </div>
-                                <div id="OccasionValidator" class="col-sm-12 d-none text-danger body"></div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div id="OrderOccassionIsCloseInTime" class="warning-info-yellow d-none"><span class="glyphicon message-icon glyphicon-exclamation-sign yellow-glyphicon"></span><span class="info-message-x-small" role="alert">Observera att tolkuppdraget ligger nära i tiden. Vi rekommenderar därför att ni kontaktar förmedlingen i rangordningen direkt per telefon.</span></div>
-                                </div>
-                            </div>
-                            @if (enableOrderGroups)
-                            {
-                                <div class="row add-date-button-row">
-                                    <div class="col-sm-12">
-                                        <a class="btn btn-warning add-occasion"><span class="small-button">Lägg till </span><span class="small-button-symbol">+</span></a>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <form-entry asp-for="SeveralOccasions" help-link="@HelpLinkService.GenerateUrl("nybokning_sammanhallen")" />
-                                    </div>
-                                </div>
-                                <div class="row several-occasions-table">
-                                    <div class="col-sm-12 col-md-10 col-lg-8">
-                                        <div class="table-responsive table-datatable">
-                                            <table class="table sortable-only-table styled-row">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Tillfälle</th>
-                                                        <th>Extra tolk</th>
-                                                        <th>Måltidspaus ingår</th>
-                                                        <th data-sortable="false"></th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="occasion-tbody"></tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-12 important-info">
-                                        Observera att detta innebär ett krav på förmedlingen att tillsätta samma tolk på alla tillfällen. Om den första förmedlingen inte kan tillsätta samtliga tillfällen måste förmedlingen tacka nej till hela bokningen och den går vidare till nästa förmedling.
-                                    </div>
-                                </div>
-                            }
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <form-entry asp-for="LatestAnswerBy" id="LatestAnswerBy" help-link="@HelpLinkService.GenerateUrl("nybokning_svarstid")" />
-                                </div>
-                            </div>
-                            <section aria-label="Inställelsesätt">
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <label>
-                                            Inställelsesätt <span class="form-entry-information glyphicon glyphicon-info-sign" title="Tolkning på plats och på distans i anvisad lokal per video kan medföra resekostnader för tolken. Om endast ett förstahandsval anges, betraktas detta som ett tvingande krav för förmedlingen. Om andrahands- och tredjehandsval anges betraktas alla alternativ som önskemål, och förmedlingen har rätt att tillsätta tolk enligt något av alternativen"></span> @HelpLinkService.Anchor("nybokning_installelsesatt")
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="row ranked-InterpreterLocation">
-                                    <div class="col-sm-4 location-group">
-                                        <form-entry asp-for="RankedInterpreterLocationFirst" type="select" asp-items="SelectListService.InterpreterLocations" class="allow-clear interpreter-group" />
-                                        <div class="address-RankedInterpreterLocationFirst grouped-form-boxes">
-                                            <div class="address-information">
-                                                <form-entry asp-for="RankedInterpreterLocationFirstAddressModel.LocationStreet" />
-                                                <form-entry asp-for="RankedInterpreterLocationFirstAddressModel.LocationCity" />
-                                            </div>
-                                            <div class="off-site-information">
-                                                <form-entry asp-for="RankedInterpreterLocationFirstAddressModel.OffSiteContactInformation" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4 interpreter-location-second location-group bg-gray">
-                                        <form-entry asp-for="RankedInterpreterLocationSecond" type="select" asp-items="SelectListService.InterpreterLocations" class="allow-clear interpreter-group" />
-                                        <div class="address-RankedInterpreterLocationSecond">
-                                            <div class="address-information">
-                                                <form-entry asp-for="RankedInterpreterLocationSecondAddressModel.LocationStreet" />
-                                                <form-entry asp-for="RankedInterpreterLocationSecondAddressModel.LocationCity" />
-                                            </div>
-                                            <div class="off-site-information">
-                                                <form-entry asp-for="RankedInterpreterLocationSecondAddressModel.OffSiteContactInformation" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4 interpreter-location-third location-group">
-                                        <form-entry asp-for="RankedInterpreterLocationThird" type="select" asp-items="SelectListService.InterpreterLocations" class="allow-clear interpreter-group" />
-                                        <div class="address-RankedInterpreterLocationThird">
-                                            <div class="address-information">
-                                                <form-entry asp-for="RankedInterpreterLocationThirdAddressModel.LocationStreet" />
-                                                <form-entry asp-for="RankedInterpreterLocationThirdAddressModel.LocationCity" />
-                                            </div>
-                                            <div class="off-site-information">
-                                                <form-entry asp-for="RankedInterpreterLocationThirdAddressModel.OffSiteContactInformation" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="interpreterLocationValidator" class="d-none text-danger body"></div>
-                                </div>
-                                <div class="row allow-more-travel-cost">
-                                    <div class="col-sm-8 important-info">
-                                        Vid tolkning På plats eller Distans i anvisad lokal per video har förmedlingen rätt att debitera kostnader för
-                                        tolkens resor upp till ramavtalets gränsvärden på @Model.TravelConditionHours timmars restid eller  @Model.TravelConditionKilometers km resväg.
-                                        Vid nedan val anger du om du godkänner resor som överstiger gränsvärdena,
-                                        och i sådant fall om du vill godkänna resekostnaderna för tillsatt tolk innan tolken blir bekräftad.
-                                    </div>
-                                    <div class="col-sm-12">
-                                        <form-entry asp-for="AllowExceedingTravelCost" asp-items="SelectListService.AllowExceedingTravelCost" checked-value="@allowExceedingTravelCost" help-link="@HelpLinkService.GenerateUrl("nybokning_extra_restid")" description-override="Vid tolkning med inställelsesätt på plats eller distans i anvisad lokal per video har förmedlingen rätt att debitera kostnader för tolkens resor upp till ramavtalets gränsvärden på @Model.TravelConditionHours timmars restid eller @Model.TravelConditionKilometers km resväg (enkel väg). Vid nedan val anger du om du godkänner resor som överstiger gränsvärdena, och i sådant fall om du vill godkänna resekostnaderna för tillsatt tolk innan tolken blir bekräftad.I det fall du väljer att godkänna resekostnaderna i förväg får du ett e-postmeddelande där du blir uppmanad att godkänna (eller underkänna) den bedömda resekostnaden. Underkänner du bedömd resekostnad går förfrågan vidare till nästa förmedling enligt rangordning." />
-                                        <div id="AllowExceedingTravelCostValidator" class="d-none text-danger body"></div>
-                                    </div>
-                                    <div class="col-sm-8 important-info allow-more-travel-cost-information">
-                                        Förmedlingen måste ange en bedömd resekostnad för uppdraget innan bokningsbekräftelse kan skickas.
-                                        Om du underkänner bedömd resekostnad går förfrågan vidare till nästa förmedling enligt rangordningen.
-                                    </div>
-                                    <div class="col-sm-8 important-info allow-no-review-travel-cost-information">
-                                        <b>OBSERVERA</b> - detta alternativ innebär att du godkänner en tolk som överstiger gränsvärdena och väljer bort möjligheten att godkänna/underkänna bedömd resekostnad innan uppdraget har bekräftats.
-                                    </div>
-                                </div>
-                            </section>
-                            <section aria-label="Tolkens kompetensnivå">
-                                <div class="row" id="divNonCompetenceLevel2">
-                                    <div class="col-sm-12">
-                                        <label>Tolkens kompetensnivå <span class="form-entry-information glyphicon glyphicon-info-sign" title="Kompetensnivå kan anges som krav eller önskemål. Maximalt två alternativ kan anges. Om kompetensnivå anges som krav ska förmedlingen tillsätta tolk med någon av angivna alternativ. Om kompetensnivå anges som önskemål kan förmedlingen tillsätta tolk enligt något av alternativen. Om inget krav eller önskemål om kompetensnivå har angetts, eller om förmedlingen inte kan tillgodose angivna önskemål, måste förmedlingen tillsätta tolk med högsta möjliga kompetensnivå enligt principen om kompetensprioritering."></span> @HelpLinkService.Anchor("nybokning_kompetensniva")</label>
-                                    </div>
-                                </div>
-                                <div class="d-none important-info " id="divNonCompetenceLevel">
+                            <div class="non-express">
+                                @if (Model.FlexibleOrderSettings.UseFlexibleOrders)
+                                {
                                     <div class="row">
                                         <div class="col-sm-12">
-                                            Observera att det inte finns någon utbildad eller auktoriserad tolk i valt språk i Kammarkollegiets tolkregister. Denna bokning kommer att avse en Övrig tolk.
+                                            <form-entry asp-for="FlexibleOrder" class="flexible-order-part" help-link="@HelpLinkService.GenerateUrl("nybokning_flexibel")" />
+                                            <input type="hidden" asp-for="FlexibleOrderSettings.EarliestStartAtHour" />
+                                            <input type="hidden" asp-for="FlexibleOrderSettings.LatestEndAtHour" />
+                                            <input type="hidden" asp-for="FlexibleOrderSettings.AllowOnNonWorkdays" />
                                         </div>
+                                    </div>
+                                }
+                                <div class="row">
+                                    <div class="order-datepicker @orderTimeClass col-sm-12">
+                                        <form-entry asp-for="SplitTimeRange" class="date-and-time-part" help-link="@HelpLinkService.GenerateUrl("nybokning_start_sluttid")" />
+
+                                        @if (enableOrderGroups)
+                                        {
+                                            <form-entry asp-for="ExtraInterpreter" class="extra-interpreter-part" help-link="@HelpLinkService.GenerateUrl("nybokning_sammanhallen")" />
+                                        }
+                                        @if (Model.FlexibleOrderSettings.UseFlexibleOrders)
+                                        {
+                                            <form-entry asp-for="ExpectedLength" class="expected-length-part d-none" />
+                                        }
+                                    </div>
+                                    <div id="mealbreak-included" class="col-sm-12 d-none">
+                                        <form-entry asp-for="MealBreakIncluded" help-link="@HelpLinkService.GenerateUrl("nybokning_maltidspaus")" />
+                                    </div>
+                                    <div id="OccasionValidator" class="col-sm-12 d-none text-danger body"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div id="OrderOccassionIsCloseInTime" class="warning-info-yellow d-none"><span class="glyphicon message-icon glyphicon-exclamation-sign yellow-glyphicon"></span><span class="info-message-x-small" role="alert">Observera att tolkuppdraget ligger nära i tiden. Vi rekommenderar därför att ni kontaktar förmedlingen i rangordningen direkt per telefon.</span></div>
                                     </div>
                                 </div>
-                                <div class="d-none" id="divCompetenceLevel">
-                                    <div class="row">
-                                        <div class="col-sm-4">
-                                            <form-entry asp-for="CompetenceLevelDesireType" asp-items="SelectListService.DesireTypes" help-link="@HelpLinkService.GenerateUrl("nybokning_kompetensniva")" />
-                                            <div id="CompetenceLevelDesireTypeValidator" class="d-none text-danger body"></div>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <div class="competence-information d-none">
-                                                <span class="glyphicon message-icon glyphicon-ok"></span>
-                                                <span class="info-message-small"></span>
-                                                <div class="comp-list"></div>
-                                            </div>
+                                @if (enableOrderGroups)
+                                {
+                                    <div class="row add-date-button-row">
+                                        <div class="col-sm-12">
+                                            <a class="btn btn-warning add-occasion"><span class="small-button">Lägg till </span><span class="small-button-symbol">+</span></a>
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-8">
-                                            <span id="competence-required">
-                                                <label>Ange krav på kompetensnivå i prioritetsordning</label><br />
-                                            </span>
-                                            <span id="competence-requested">
-                                                <label>Ange eventuella önskemål om kompetensnivå i prioritetsordning</label><br />
-                                            </span>
-                                            <div id="competence-prio-list" class="padding-bottom-30px">
-                                                <form-entry asp-for="RequestedCompetenceLevelFirst" type="select" asp-items="SelectListService.CompetenceLevels" class="allow-clear competence-level" label-override="" />
-                                                <form-entry asp-for="RequestedCompetenceLevelSecond" type="select" asp-items="SelectListService.CompetenceLevels" class="allow-clear competence-level" />
+                                        <div class="col-sm-12">
+                                            <form-entry asp-for="SeveralOccasions" help-link="@HelpLinkService.GenerateUrl("nybokning_sammanhallen")" />
+                                        </div>
+                                    </div>
+                                    <div class="row several-occasions-table">
+                                        <div class="col-sm-12 col-md-10 col-lg-8">
+                                            <div class="table-responsive table-datatable">
+                                                <table class="table sortable-only-table styled-row">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Tillfälle</th>
+                                                            <th>Extra tolk</th>
+                                                            <th>Måltidspaus ingår</th>
+                                                            <th data-sortable="false"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="occasion-tbody"></tbody>
+                                                </table>
                                             </div>
-                                            <div class="important-info" id="competence-info-requirement">
-                                                Du kan ange ett till två krav. Anges två krav så krävs att tolken har en av dessa två kompetensnivåer och helst vill du att tolken har den med högst prioritering.
-                                            </div>
-                                            <div class="important-info" id="competence-info">
-                                                Om inga specifika önskemål anges ska förmedlingen tillsätta tolk enligt högsta möjliga kompetensnivå,
-                                                i enlighet med ramavtalets kompetensprioritering.
-                                            </div>
-                                            <div class="warning-info-home" id="competence-not-available">
-                                                <div role="alert">
-                                                    <span class="glyphicon glyphicon-exclamation-sign"></span>
-                                                    Observera att du har ställt krav på minst en kompetensnivå där det för närvarande saknas tolkar för det valda språket i Kammarkollegiets tolkregister. Det finns risk för att förmedlingen inte kan tillsätta någon tolk.
+                                        </div>
+                                        <div class="col-sm-12 important-info">
+                                            Observera att detta innebär ett krav på förmedlingen att tillsätta samma tolk på alla tillfällen. Om den första förmedlingen inte kan tillsätta samtliga tillfällen måste förmedlingen tacka nej till hela bokningen och den går vidare till nästa förmedling.
+                                        </div>
+                                    </div>
+                                }
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <form-entry asp-for="LatestAnswerBy" id="LatestAnswerBy" help-link="@HelpLinkService.GenerateUrl("nybokning_svarstid")" />
+                                    </div>
+                                </div>
+                                <section aria-label="Inställelsesätt">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <label>
+                                                Inställelsesätt <span class="form-entry-information glyphicon glyphicon-info-sign" title="Tolkning på plats och på distans i anvisad lokal per video kan medföra resekostnader för tolken. Om endast ett förstahandsval anges, betraktas detta som ett tvingande krav för förmedlingen. Om andrahands- och tredjehandsval anges betraktas alla alternativ som önskemål, och förmedlingen har rätt att tillsätta tolk enligt något av alternativen"></span> @HelpLinkService.Anchor("nybokning_installelsesatt")
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="row ranked-InterpreterLocation">
+                                        <div class="col-sm-4 location-group">
+                                            <form-entry asp-for="RankedInterpreterLocationFirst" type="select" asp-items="SelectListService.InterpreterLocations" class="allow-clear interpreter-group" />
+                                            <div class="address-RankedInterpreterLocationFirst grouped-form-boxes">
+                                                <div class="address-information">
+                                                    <form-entry asp-for="RankedInterpreterLocationFirstAddressModel.LocationStreet" />
+                                                    <form-entry asp-for="RankedInterpreterLocationFirstAddressModel.LocationCity" />
+                                                </div>
+                                                <div class="off-site-information">
+                                                    <form-entry asp-for="RankedInterpreterLocationFirstAddressModel.OffSiteContactInformation" />
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-4 important-info">
-                                            <ul>
-                                                <li>Rättstolk/sjukvårdstolk (nivå 4): Tolkar i Kammarkollegiets register över auktoriserade tolkar som har erhållit bevis om speciell kompetens som rättstolk/sjukvårdstolk för aktuellt språk</li>
-                                                <li>Auktoriserad tolk (nivå 3): Finns i Kammarkollegiets register över auktoriserade tolkar</li>
-                                                <li>Utbildad tolk (nivå 2): Finns i Kammarkollegiets nationella tolkregister över utbildade tolkar</li>
-                                                <li>Övrig tolk (nivå 1): Finns ej i Kammarkollegiets register</li>
-                                            </ul>
+                                        <div class="col-sm-4 interpreter-location-second location-group bg-gray">
+                                            <form-entry asp-for="RankedInterpreterLocationSecond" type="select" asp-items="SelectListService.InterpreterLocations" class="allow-clear interpreter-group" />
+                                            <div class="address-RankedInterpreterLocationSecond">
+                                                <div class="address-information">
+                                                    <form-entry asp-for="RankedInterpreterLocationSecondAddressModel.LocationStreet" />
+                                                    <form-entry asp-for="RankedInterpreterLocationSecondAddressModel.LocationCity" />
+                                                </div>
+                                                <div class="off-site-information">
+                                                    <form-entry asp-for="RankedInterpreterLocationSecondAddressModel.OffSiteContactInformation" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 interpreter-location-third location-group">
+                                            <form-entry asp-for="RankedInterpreterLocationThird" type="select" asp-items="SelectListService.InterpreterLocations" class="allow-clear interpreter-group" />
+                                            <div class="address-RankedInterpreterLocationThird">
+                                                <div class="address-information">
+                                                    <form-entry asp-for="RankedInterpreterLocationThirdAddressModel.LocationStreet" />
+                                                    <form-entry asp-for="RankedInterpreterLocationThirdAddressModel.LocationCity" />
+                                                </div>
+                                                <div class="off-site-information">
+                                                    <form-entry asp-for="RankedInterpreterLocationThirdAddressModel.OffSiteContactInformation" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="interpreterLocationValidator" class="d-none text-danger body"></div>
+                                    </div>
+                                    <div class="row allow-more-travel-cost">
+                                        <div class="col-sm-8 important-info">
+                                            Vid tolkning På plats eller Distans i anvisad lokal per video har förmedlingen rätt att debitera kostnader för
+                                            tolkens resor upp till ramavtalets gränsvärden på @Model.TravelConditionHours timmars restid eller  @Model.TravelConditionKilometers km resväg.
+                                            Vid nedan val anger du om du godkänner resor som överstiger gränsvärdena,
+                                            och i sådant fall om du vill godkänna resekostnaderna för tillsatt tolk innan tolken blir bekräftad.
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <form-entry asp-for="AllowExceedingTravelCost" asp-items="SelectListService.AllowExceedingTravelCost" checked-value="@allowExceedingTravelCost" help-link="@HelpLinkService.GenerateUrl("nybokning_extra_restid")" description-override="Vid tolkning med inställelsesätt på plats eller distans i anvisad lokal per video har förmedlingen rätt att debitera kostnader för tolkens resor upp till ramavtalets gränsvärden på @Model.TravelConditionHours timmars restid eller @Model.TravelConditionKilometers km resväg (enkel väg). Vid nedan val anger du om du godkänner resor som överstiger gränsvärdena, och i sådant fall om du vill godkänna resekostnaderna för tillsatt tolk innan tolken blir bekräftad.I det fall du väljer att godkänna resekostnaderna i förväg får du ett e-postmeddelande där du blir uppmanad att godkänna (eller underkänna) den bedömda resekostnaden. Underkänner du bedömd resekostnad går förfrågan vidare till nästa förmedling enligt rangordning." />
+                                            <div id="AllowExceedingTravelCostValidator" class="d-none text-danger body"></div>
+                                        </div>
+                                        <div class="col-sm-8 important-info allow-more-travel-cost-information">
+                                            Förmedlingen måste ange en bedömd resekostnad för uppdraget innan bokningsbekräftelse kan skickas.
+                                            Om du underkänner bedömd resekostnad går förfrågan vidare till nästa förmedling enligt rangordningen.
+                                        </div>
+                                        <div class="col-sm-8 important-info allow-no-review-travel-cost-information">
+                                            <b>OBSERVERA</b> - detta alternativ innebär att du godkänner en tolk som överstiger gränsvärdena och väljer bort möjligheten att godkänna/underkänna bedömd resekostnad innan uppdraget har bekräftats.
                                         </div>
                                     </div>
+                                </section>
+                                <section aria-label="Tolkens kompetensnivå">
+                                    <div class="row" id="divNonCompetenceLevel2">
+                                        <div class="col-sm-12">
+                                            <label>Tolkens kompetensnivå <span class="form-entry-information glyphicon glyphicon-info-sign" title="Kompetensnivå kan anges som krav eller önskemål. Maximalt två alternativ kan anges. Om kompetensnivå anges som krav ska förmedlingen tillsätta tolk med någon av angivna alternativ. Om kompetensnivå anges som önskemål kan förmedlingen tillsätta tolk enligt något av alternativen. Om inget krav eller önskemål om kompetensnivå har angetts, eller om förmedlingen inte kan tillgodose angivna önskemål, måste förmedlingen tillsätta tolk med högsta möjliga kompetensnivå enligt principen om kompetensprioritering."></span> @HelpLinkService.Anchor("nybokning_kompetensniva")</label>
+                                        </div>
+                                    </div>
+                                    <div class="d-none important-info " id="divNonCompetenceLevel">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                Observera att det inte finns någon utbildad eller auktoriserad tolk i valt språk i Kammarkollegiets tolkregister. Denna bokning kommer att avse en Övrig tolk.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-none" id="divCompetenceLevel">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <form-entry asp-for="CompetenceLevelDesireType" asp-items="SelectListService.DesireTypes" help-link="@HelpLinkService.GenerateUrl("nybokning_kompetensniva")" />
+                                                <div id="CompetenceLevelDesireTypeValidator" class="d-none text-danger body"></div>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="competence-information d-none">
+                                                    <span class="glyphicon message-icon glyphicon-ok"></span>
+                                                    <span class="info-message-small"></span>
+                                                    <div class="comp-list"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <span id="competence-required">
+                                                    <label>Ange krav på kompetensnivå i prioritetsordning</label><br />
+                                                </span>
+                                                <span id="competence-requested">
+                                                    <label>Ange eventuella önskemål om kompetensnivå i prioritetsordning</label><br />
+                                                </span>
+                                                <div id="competence-prio-list" class="padding-bottom-30px">
+                                                    <form-entry asp-for="RequestedCompetenceLevelFirst" type="select" asp-items="SelectListService.CompetenceLevels" class="allow-clear competence-level" label-override="" />
+                                                    <form-entry asp-for="RequestedCompetenceLevelSecond" type="select" asp-items="SelectListService.CompetenceLevels" class="allow-clear competence-level" />
+                                                </div>
+                                                <div class="important-info" id="competence-info-requirement">
+                                                    Du kan ange ett till två krav. Anges två krav så krävs att tolken har en av dessa två kompetensnivåer och helst vill du att tolken har den med högst prioritering.
+                                                </div>
+                                                <div class="important-info" id="competence-info">
+                                                    Om inga specifika önskemål anges ska förmedlingen tillsätta tolk enligt högsta möjliga kompetensnivå,
+                                                    i enlighet med ramavtalets kompetensprioritering.
+                                                </div>
+                                                <div class="warning-info-home" id="competence-not-available">
+                                                    <div role="alert">
+                                                        <span class="glyphicon glyphicon-exclamation-sign"></span>
+                                                        Observera att du har ställt krav på minst en kompetensnivå där det för närvarande saknas tolkar för det valda språket i Kammarkollegiets tolkregister. Det finns risk för att förmedlingen inte kan tillsätta någon tolk.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4 important-info">
+                                                <ul>
+                                                    <li>Rättstolk/sjukvårdstolk (nivå 4): Tolkar i Kammarkollegiets register över auktoriserade tolkar som har erhållit bevis om speciell kompetens som rättstolk/sjukvårdstolk för aktuellt språk</li>
+                                                    <li>Auktoriserad tolk (nivå 3): Finns i Kammarkollegiets register över auktoriserade tolkar</li>
+                                                    <li>Utbildad tolk (nivå 2): Finns i Kammarkollegiets nationella tolkregister över utbildade tolkar</li>
+                                                    <li>Övrig tolk (nivå 1): Finns ej i Kammarkollegiets register</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <form-entry asp-for="CreatorIsInterpreterUser" asp-items="SelectListService.BoolList" checked-value="@creatorIsInterpreterUser" />
+                                        <div id="CreatorIsNotInterpreterUserInfo" class="d-none warning-info-yellow"><span class="glyphicon message-icon glyphicon-exclamation-sign yellow-glyphicon"></span><span class="info-message-x-small" role="alert">Du kan fylla i namn och eventuell kontaktinformation till tolkanvändaren i fältet för Övrig information om uppdraget.<br /><span class="italic-gray">OBS! Tolkanvändare avser myndighetsperson som närvarar vid tolktillfället (ej klient) </span></span></div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <form-entry asp-for="Description" help-link="@HelpLinkService.GenerateUrl("nybokning_extrainfo")" />
+                                    </div>
                                 </div>
-                            </section>
-
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>Tillkommande krav <span class="form-entry-information glyphicon glyphicon-info-sign" title="Klicka på +-ikonen för att lägga till andra krav såsom tolkens kön, specifik tolk eller andra krav. Förmedlingen behöver inte uppfylla önskemål."></span> @HelpLinkService.Anchor("nybokning_krav")</label>
+                                        <br />
+                                        <a href="#" class="add-requirement-button font-size-14" data-toggle="modal" data-backdrop="static" data-target="#addRequirement"><span class="glyphicon glyphicon-plus-sign"></span> Lägg till krav</a>
+                                        <br /><br />
+                                        <div class="d-none order-requirement-list no-padding">
+                                            <table class="table order-requirement-table">
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label>Tillkommande önskemål <span class="form-entry-information glyphicon glyphicon-info-sign" title="Klicka på +-ikonen för att lägga till andra önskemål såsom tolkens kön, specifik tolk eller andra önskemål. Önskemål är inte tvingande för förmedlingen"></span> @HelpLinkService.Anchor("nybokning_onskemal")</label>
+                                        <br />
+                                        <a href="#" class="add-desiredRequirement-button font-size-14" data-toggle="modal" data-backdrop="static" data-target="#addDesiredRequirement"><span class="glyphicon glyphicon-plus-sign"></span> Lägg till önskemål</a>
+                                        <br /> <br />
+                                        <div class="d-none order-desiredRequirement-list no-padding">
+                                            <table class="table order-desiredRequirement-table">
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        @if (Model.UseAttachments)
+                                        {
+                                            @await Html.PartialAsync("_FileList", new AttachmentListModel { AllowDelete = true, AllowDownload = true, AllowUpload = true, Files = Model.Files, Description = "För att bifoga dokument som är relevanta för tillsättning av tolk, klicka på knappen ”Bifoga filer” och följ instruktionerna. Beakta eventuell informationssekretess innan filer bifogas", Title = string.Empty }, new ViewDataDictionary(ViewData) { { "helplink", HelpLinkService.PageName } })
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="express-description-row">
                             <div class="row">
-                                <div class="col-sm-6">
-                                    <form-entry asp-for="CreatorIsInterpreterUser" asp-items="SelectListService.BoolList" checked-value="@creatorIsInterpreterUser" />
-                                    <div id="CreatorIsNotInterpreterUserInfo" class="d-none warning-info-yellow"><span class="glyphicon message-icon glyphicon-exclamation-sign yellow-glyphicon"></span><span class="info-message-x-small" role="alert">Du kan fylla i namn och eventuell kontaktinformation till tolkanvändaren i fältet för Övrig information om uppdraget.<br /><span class="italic-gray">OBS! Tolkanvändare avser myndighetsperson som närvarar vid tolktillfället (ej klient) </span></span></div>
+                                <div class="col-sm-12" style="padding-left:20px">
+                                    <div id="messageBeforeCountySelection" class="warning-info-yellow d-none"><span class="glyphicon message-icon glyphicon-exclamation-sign yellow-glyphicon"></span><span class="info-message-x-small" role="alert">Detta är en express-bokning, och det faller under andra regler.<br />Välj ett län för att få kontaktuppgifter till den första förmedlingen i avtalet.</span></div>
+                                    <div class="system-message-info d-none" id="messageWithCountySelection">
+                                        <b>Förmedling:</b> <br />
+                                        Första förmedlingen<br />
+                                        <br />
+                                        <b>Telefonnummer:</b><br />
+                                        020-111222333<br />
+                                        <br />
+                                        Den information du behöver tillhandahålla i samtalet är:<br />
+                                        Språk och eventuell dialekt. <br />
+                                        Tolken konpetensnivå.<br />
+                                        Hur lång tid du uppskattar tolkningen kommer ta.<br />
+
+                                    </div>
+                                    <div id="messageInfoOnNextStep" class="warning-info-yellow d-none"><span class="glyphicon message-icon glyphicon-exclamation-sign yellow-glyphicon"></span><span class="info-message-x-small" role="alert">De har 7 minuter på sig att tillsätta en tolk. Om de inte kan tillsätta tolk, klicka på "Visa nästa förmedling" nedan, för att se deras kontaktuppgifter</span></div>
                                 </div>
-                                <div class="col-sm-6">
-                                    <form-entry asp-for="Description" help-link="@HelpLinkService.GenerateUrl("nybokning_extrainfo")" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="non-express">
+                        <section aria-label="Myndighetens uppgifter">
+                            <h1 class="normal-weight">Myndighetens uppgifter</h1>
+                            <hr />
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <display-entry asp-for="CreatedByName" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <form-entry asp-for="CustomerReferenceNumber" help-link="@HelpLinkService.GenerateUrl("nybokning_arendenummer")" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <form-entry asp-for="UnitName" help-link="@HelpLinkService.GenerateUrl("nybokning_avdelning")" />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-4">
-                                    <label>Tillkommande krav <span class="form-entry-information glyphicon glyphicon-info-sign" title="Klicka på +-ikonen för att lägga till andra krav såsom tolkens kön, specifik tolk eller andra krav. Förmedlingen behöver inte uppfylla önskemål."></span> @HelpLinkService.Anchor("nybokning_krav")</label>
-                                    <br />
-                                    <a href="#" class="add-requirement-button font-size-14" data-toggle="modal" data-backdrop="static" data-target="#addRequirement"><span class="glyphicon glyphicon-plus-sign"></span> Lägg till krav</a>
-                                    <br /><br />
-                                    <div class="d-none order-requirement-list no-padding">
-                                        <table class="table order-requirement-table">
-                                            <tbody></tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <label>Tillkommande önskemål <span class="form-entry-information glyphicon glyphicon-info-sign" title="Klicka på +-ikonen för att lägga till andra önskemål såsom tolkens kön, specifik tolk eller andra önskemål. Önskemål är inte tvingande för förmedlingen"></span> @HelpLinkService.Anchor("nybokning_onskemal")</label>
-                                    <br />
-                                    <a href="#" class="add-desiredRequirement-button font-size-14" data-toggle="modal" data-backdrop="static" data-target="#addDesiredRequirement"><span class="glyphicon glyphicon-plus-sign"></span> Lägg till önskemål</a>
-                                    <br /> <br />
-                                    <div class="d-none order-desiredRequirement-list no-padding">
-                                        <table class="table order-desiredRequirement-table">
-                                            <tbody></tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    @if (Model.UseAttachments)
+                                    @if (Model.CustomerSpecificInvoiceReference != null)
                                     {
-                                        @await Html.PartialAsync("_FileList", new AttachmentListModel { AllowDelete = true, AllowDownload = true, AllowUpload = true, Files = Model.Files, Description = "För att bifoga dokument som är relevanta för tillsättning av tolk, klicka på knappen ”Bifoga filer” och följ instruktionerna. Beakta eventuell informationssekretess innan filer bifogas", Title = string.Empty }, new ViewDataDictionary(ViewData) { { "helplink", HelpLinkService.PageName } })
+                                        <form-entry asp-for="CustomerSpecificInvoiceReference" />
+                                    }
+                                    else
+                                    {
+                                        <form-entry asp-for="InvoiceReference" help-link="@HelpLinkService.GenerateUrl("nybokning_fakturareferens")" />
                                     }
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <section aria-label="Myndighetens uppgifter">
-                        <h1 class="normal-weight">Myndighetens uppgifter</h1>
-                        <hr />
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <display-entry asp-for="CreatedByName" />
-                            </div>
-                            <div class="col-sm-4">
-                                <form-entry asp-for="CustomerReferenceNumber" help-link="@HelpLinkService.GenerateUrl("nybokning_arendenummer")" />
-                            </div>
-                            <div class="col-sm-4">
-                                <form-entry asp-for="UnitName" help-link="@HelpLinkService.GenerateUrl("nybokning_avdelning")" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-4">
-                                @if(Model.CustomerSpecificInvoiceReference != null)
+                                <div class="col-sm-4">
+                                    <form-entry asp-for="ContactPersonId" type="select" asp-items="SelectListService.OtherContactPersons" class="allow-clear" help-link="@HelpLinkService.GenerateUrl("nybokning_rekvisition")" />
+                                </div>
+                                @if (customerUnitItems != null && customerUnitItems.Any())
                                 {
-                                    <form-entry asp-for="CustomerSpecificInvoiceReference"/>                                
-                                } else
-                                {
-                                    <form-entry asp-for="InvoiceReference" help-link="@HelpLinkService.GenerateUrl("nybokning_fakturareferens")" />
+                                    <div class="col-sm-4">
+                                        <form-entry asp-for="CustomerUnitId" type="select" asp-items="customerUnitItems" help-link="@HelpLinkService.GenerateUrl("nybokning_enhet")" />
+                                    </div>
                                 }
                             </div>
-                            <div class="col-sm-4">
-                                <form-entry asp-for="ContactPersonId" type="select" asp-items="SelectListService.OtherContactPersons" class="allow-clear" help-link="@HelpLinkService.GenerateUrl("nybokning_rekvisition")" />
-                            </div>
-                            @if (customerUnitItems != null && customerUnitItems.Any())
-                            {
-                                <div class="col-sm-4">
-                                    <form-entry asp-for="CustomerUnitId" type="select" asp-items="customerUnitItems" help-link="@HelpLinkService.GenerateUrl("nybokning_enhet")" />
-                                </div>
-                            }
-                        </div>
-                    </section>
+                        </section>
+                    </div>
+
                     <a class="btn btn-large btn-warning pull-left do-not-check-dirty" asp-controller="Home" asp-action="Index">Avbryt <span class="btn-remove-times">&times;</span></a>
                 </div>
                 @*step 2 confirm*@

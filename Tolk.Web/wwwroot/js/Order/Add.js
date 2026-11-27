@@ -673,6 +673,28 @@ $(function () {
         addOccasion();
     });
 
+    $("body").on("change", "#AssignmentType", function () {
+        var items = $("input[name = AssignmentType]").filter('input:checked');
+        if ($(items[0]).val() === 'Express') {
+            $(".express-description-row").show();
+            $(".non-express").hide();
+            if ($("#RegionId").val() === "") {
+                $("#messageBeforeCountySelection").show();
+                $("#messageWithCountySelection").hide();
+                $("#messageInfoOnNextStep").hide();
+           } else {
+                $("#messageBeforeCountySelection").hide();
+                $("#messageWithCountySelection").show();
+                $("#messageInfoOnNextStep").show();
+           }
+        }
+        else {
+            $(".express-description-row").hide();
+            $(".non-express").show();
+        }
+    });
+
+
     //At start 
     $(".allow-more-travel-cost").hide();
     $("input[name=CompetenceLevelDesireType]").trigger("change");
