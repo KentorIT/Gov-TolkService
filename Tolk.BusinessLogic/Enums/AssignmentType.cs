@@ -12,7 +12,7 @@ namespace Tolk.BusinessLogic.Enums
         [Description("Tolkning inkl. avista")]
         Avista = 2,
         [CustomName("express")]
-        [Description("Expresstolkning (få tillgång till tolk så snart som möjligt)")]
+        [Description("Expresstolkning (få tillgång till tolk på distans så snart som möjligt)")]
         Express = 3,
     }
 }
