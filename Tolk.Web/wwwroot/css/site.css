@@ -1,35 +1,53 @@
 ﻿@font-face {
-  font-family: 'Merriweather Sans';
+  font-family: 'IBM Plex Sans';
   font-style: italic;
   font-weight: 300;
-  src: url(https://fonts.gstatic.com/s/merriweathersans/v28/2-cM9IRs1JiJN1FRAMjTN5zd9vgsFHXwWDvLBsPDdpWMaq2TzdsFxxA.ttf) format('truetype');
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXEKVElMYYaJe8bpLHnCwDKhdTEG46kmUZQCX598fQbM4jw8V78x9OWIhrFQ6g9.ttf) format('truetype');
 }
 @font-face {
-  font-family: 'Merriweather Sans';
+  font-family: 'IBM Plex Sans';
   font-style: italic;
   font-weight: 400;
-  src: url(https://fonts.gstatic.com/s/merriweathersans/v28/2-cM9IRs1JiJN1FRAMjTN5zd9vgsFHXwWDvLBsPDdpWMaq3NzdsFxxA.ttf) format('truetype');
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXEKVElMYYaJe8bpLHnCwDKhdTEG46kmUZQCX598fQbM4jw8V78x9OWIhqbQ6g9.ttf) format('truetype');
 }
 @font-face {
-  font-family: 'Merriweather Sans';
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXEKVElMYYaJe8bpLHnCwDKhdTEG46kmUZQCX598fQbM4jw8V78x9OWIhp8RKg9.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 300;
-  src: url(https://fonts.gstatic.com/s/merriweathersans/v28/2-cO9IRs1JiJN1FRAMjTN5zd9vgsFF_5asQTb6hZ2JKZ_O4ViesC.ttf) format('truetype');
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDtFlzAA.ttf) format('truetype');
 }
 @font-face {
-  font-family: 'Merriweather Sans';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 400;
-  src: url(https://fonts.gstatic.com/s/merriweathersans/v28/2-cO9IRs1JiJN1FRAMjTN5zd9vgsFF_5asQTb6hZ2JKZou4ViesC.ttf) format('truetype');
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6llzAA.ttf) format('truetype');
 }
 @font-face {
-  font-family: 'Merriweather Sans';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 700;
-  src: url(https://fonts.gstatic.com/s/merriweathersans/v28/2-cO9IRs1JiJN1FRAMjTN5zd9vgsFF_5asQTb6hZ2JKZRekViesC.ttf) format('truetype');
+  font-stretch: normal;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDDV5zAA.ttf) format('truetype');
 }
 .bg-gray {
-  background-color: #F1F4F2;
+  background-color: #E3EEEE;
 }
 .bg-white {
   background-color: #FFFFFF;
@@ -39,7 +57,7 @@ div.row.no-gutter {
 }
 body {
   color: black;
-  background-image: linear-gradient(180deg, #F1F4F2, #fff);
+  background: #E3EEEE;
 }
 label {
   font-size: 16px;
@@ -58,7 +76,7 @@ h4,
 h5,
 h6,
 small {
-  font-family: "Merriweather Sans", sans-serif;
+  font-family: "IBM Plex Sans", sans-serif;
 }
 legend {
   font-size: 16px;
@@ -79,26 +97,29 @@ h3 {
   line-height: 22px;
   font-size: 18px;
 }
+input[type="radio"] {
+  accent-color: #00636A;
+}
 a {
-  color: #587573;
+  color: #00636A;
   text-decoration: underline;
 }
 a:hover,
 a:focus {
-  color: #445352;
+  color: #003337;
 }
 a:active {
-  color: #445352;
+  color: #00636A;
 }
 a.light {
-  color: #BFDDD2;
+  color: rgba(0, 99, 106, 0.6);
 }
 a.light:hover,
 a.light:focus {
-  color: #95BFB7;
+  color: rgba(0, 99, 106, 0.6);
 }
 a.light:active {
-  color: #82A7A0;
+  color: rgba(0, 99, 106, 0.6);
 }
 a.collapsible-section {
   color: black;
@@ -114,21 +135,20 @@ a.collapsible-section.disabled:focus {
   cursor: default;
 }
 a.more-info-report {
-  color: #445352;
+  color: #00636A;
 }
 a.more-info-report:hover {
   color: #333333;
 }
 .btn-link-color {
-  color: #587573;
-  text-decoration: underline;
+  color: #00636A;
 }
 .btn-link-color:hover,
 .btn-link-color:focus {
-  color: #445352;
+  color: #00636A;
 }
 .btn-link-color:active {
-  color: #445352;
+  color: #00636A;
 }
 .collapsible-div {
   height: auto;
@@ -141,7 +161,7 @@ hr {
   margin-top: -7px;
 }
 .kamk-footer {
-  background-color: #445352;
+  background-color: #00636A;
   color: white;
   font-weight: 300;
   line-height: 2;
@@ -151,20 +171,12 @@ hr {
 .kamk-footer .time-travel {
   color: black;
 }
-.footer-logo-img {
-  height: 70px;
-}
 .kamk-footer a {
   color: white;
   text-decoration: none;
 }
 .kamk-footer a:hover {
   text-decoration: underline;
-}
-.kamk-footer-logo {
-  background-color: black;
-  color: white;
-  text-align: center;
 }
 .kamk-footer-heading {
   color: white;
@@ -241,7 +253,7 @@ select2.selection:active {
   border-radius: 0;
 }
 .select2-container--default .select2-results__option--highlighted[aria-selected] {
-  background-color: #BFDDD2;
+  background-color: #E3EEEE;
   color: black;
 }
 .select2-search.selec2-search:active,
@@ -285,7 +297,7 @@ select2.selection:active {
 }
 /* On mouse-over, add a background color */
 .radiocontainer:hover input ~ .checkmark {
-  background-color: #BFDDD2;
+  background-color: #E3EEEE;
 }
 /* When the radio button is checked, add a white background color */
 .radiocontainer input:checked ~ .checkmark {
@@ -311,7 +323,7 @@ select2.selection:active {
   width: 14px;
   height: 14px;
   border-radius: 80%;
-  background: #82A7A0;
+  background: rgba(0, 99, 106, 0.6);
 }
 .radio-text {
   padding-left: 25px;
@@ -324,10 +336,10 @@ select2.selection:active {
   font-size: 14px;
 }
 .color-red {
-  color: #E45C5C;
+  color: #DF5721;
 }
 .color-green {
-  color: #77CB7F;
+  color: rgba(0, 138, 43, 0.6);
 }
 .competence-level {
   padding: 0px;
@@ -373,7 +385,7 @@ select2.selection:active {
 .datepicker table tr td.active,
 .datepicker table tr td.active.highlighted {
   color: #fff;
-  background-color: #82A7A0;
+  background-color: rgba(0, 99, 106, 0.4);
 }
 .datepicker table tr td.today,
 .datepicker table tr td.today.active,
@@ -384,19 +396,19 @@ select2.selection:active {
 .datepicker table tr td.today.active:focus,
 .datepicker table tr td.today:active.focus,
 .datepicker table tr td.today.active.focus {
-  background-color: #BFDDD2;
+  background-color: rgba(0, 99, 106, 0.2);
 }
 .datepicker table tr td.today:focus,
 .datepicker table tr td.today.focus,
 .datepicker table tr td.today:hover {
   color: #000;
-  background-color: #95BFB7;
+  background-color: rgba(0, 99, 106, 0.2);
 }
 .datepicker table tr td.active.active.focus,
 .datepicker table tr td.active.active:focus,
 .datepicker table tr td.active.active:hover {
   color: #fff;
-  background-color: #445352;
+  background-color: #00636A;
 }
 .datepicker table tr td.active.highlighted.active.focus,
 .datepicker table tr td.active.highlighted.active:focus,
@@ -412,12 +424,12 @@ select2.selection:active {
 .datepicker table tr td.active.highlighted:active,
 .datepicker table tr td.active:active {
   color: #fff;
-  background-color: #587573;
+  background-color: #00636A;
 }
 .datepicker table tr td.today.disabled,
 .datepicker table tr td.today.disabled:active {
   color: #777;
-  background-color: #BFDDD2;
+  background-color: rgba(0, 99, 106, 0.4);
 }
 .datepicker table tr td.today:hover,
 .datepicker table tr td.today.disabled.focus,
@@ -429,7 +441,7 @@ select2.selection:active {
 fieldset[disabled] .datepicker table tr td.today.focus,
 fieldset[disabled] .datepicker table tr td.today:focus,
 fieldset[disabled] .datepicker table tr td.today:hover {
-  background-color: #95BFB7;
+  background-color: rgba(0, 99, 106, 0.4);
 }
 .input-group.time > .form-control {
   width: 70px;
@@ -462,11 +474,12 @@ fieldset[disabled] .datepicker table tr td.today:hover {
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 2px #445352;
 }
 .center-glyphicon {
-  top: 3px;
+  top: 1px;
 }
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
-input:-webkit-autofill:focus textarea:-webkit-autofill,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
 textarea:-webkit-autofill:hover,
 textarea:-webkit-autofill:focus,
 select:-webkit-autofill,
@@ -478,51 +491,65 @@ select:-webkit-autofill:focus {
   transition: background-color 5000s ease-in-out 0s;
 }
 .btn {
-  border-radius: 0px;
-  border: none;
   text-decoration: none;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
 }
 .btn-large {
+  border-radius: 24px;
   width: 268px;
   height: 50px;
   font-size: 14pt;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 .btn-remove-times {
   font-size: 30px;
-  vertical-align: middle;
-  line-height: normal;
+  line-height: 1;
+  position: relative;
+  top: -1px;
 }
 .btn-remove-times-small {
   font-size: 20px;
-  vertical-align: middle;
-  line-height: normal;
+  position: relative;
+  top: -1px;
 }
 .btn-small-remove-times {
   font-size: 20px;
-  vertical-align: middle;
+  position: relative;
+  top: -1px;
 }
 a.btn-large {
   vertical-align: middle;
   line-height: 2;
 }
 .btn-primary {
-  background-color: #BFDDD2;
-  color: black;
+  background-color: #00636A;
+  color: white;
+  border-radius: 24px;
 }
 .btn-default,
 .btn-success {
-  background-color: #95BFB7;
-  color: black;
+  background-color: #00636A;
+  color: white;
+  border-radius: 24px;
 }
 .btn-warning {
-  border: none;
-  background-color: #E6F1ED;
-  color: black;
+  background-color: white;
+  color: #00636A;
+  border-radius: 24px;
+  border: 1px solid #00636A;
 }
 .btn-danger {
-  border: none;
-  background-color: #445352;
-  color: white;
+  background-color: white;
+  color: #00636A;
+  border-radius: 24px;
+  border: 1px solid #00636A;
 }
 .btn-danger:hover,
 .btn-danger.hover,
@@ -531,7 +558,7 @@ a.btn-large {
 .btn-danger.active,
 .btn-danger:active:focus,
 .btn-danger:active:hover {
-  background-color: #BFDDD2;
+  background-color: #E3EEEE;
   background-position: 0 -15px;
   color: black;
   border: none;
@@ -543,7 +570,7 @@ a.btn-large {
 .btn-warning.active,
 .btn-warning:active:focus,
 .btn-warning:active:hover {
-  background-color: #BFDDD2;
+  background-color: #E3EEEE;
   background-position: 0 -15px;
   color: black;
   border: none;
@@ -556,7 +583,6 @@ a.btn-large {
 .btn-primary:active:hover,
 .btn-primary:active.focus,
 .btn-primary.hover:focus,
-.btn-primary:focus.hover,
 .btn-primary.disabled:hover,
 [disabled].btn-primary:hover,
 fieldset[disabled] .btn-primary:hover,
@@ -566,10 +592,9 @@ fieldset[disabled] .btn-primary:focus,
 .btn-primary.disabled.focus,
 [disabled].btn-primary.focus,
 fieldset[disabled] .btn-primary.focus {
-  background-color: #95BFB7;
+  background-color: #003337;
   background-position: 0 -15px;
-  color: black;
-  border: none;
+  color: white;
 }
 .btn-success:hover,
 .btn-success.hover,
@@ -579,7 +604,6 @@ fieldset[disabled] .btn-primary.focus {
 .btn-success:active:hover,
 .btn-success:active.focus,
 .btn-success.hover:focus,
-.btn-success:focus.hover,
 .btn-default:hover,
 .btn-default.hover,
 .btn-default:focus,
@@ -587,12 +611,26 @@ fieldset[disabled] .btn-primary.focus {
 .btn-default.active,
 .btn-default:active:hover,
 .btn-default:active.focus,
-.btn-default.hover:focus,
-.btn-default:focus.hover {
-  background-color: #82A7A0;
+.btn-default.hover:focus {
+  background-color: #003337;
   background-position: 0 -15px;
-  color: black;
-  border: none;
+  color: white;
+}
+.btn-primary:disabled,
+.btn-primary[disabled],
+.btn-primary.disabled .btn-default:disabled,
+.btn-default[disabled],
+.btn-default.disabled {
+  background-color: rgba(0, 99, 106, 0.4);
+  color: white;
+}
+.btn-primary:disabled:hover,
+.btn-primary[disabled]:hover,
+.btn-primary.disabled:hover .btn-default:disabled:hover,
+.btn-default[disabled]:hover,
+.btn-default.disabled:hover {
+  background-color: white;
+  color: #979797;
 }
 input[type='checkbox'] {
   margin-top: 3px;
@@ -624,7 +662,7 @@ input[type='checkbox']:after {
   background: white;
 }
 input[type='checkbox']:checked:hover:after {
-  background: #587573;
+  background: #00636A;
   content: '\2714';
   color: white;
   border: none;
@@ -633,7 +671,7 @@ input[type='checkbox']:hover:after {
   border-color: black;
 }
 input[type='checkbox']:checked:after {
-  background: #82A7A0;
+  background: #00636A;
   content: '\2714';
   color: white;
   border: none;
@@ -648,7 +686,7 @@ input[type='checkbox']:checked:after {
 }
 .form-entry-information {
   font-size: 15px;
-  color: #82A7A0;
+  color: rgba(0, 99, 106, 0.6);
   cursor: help;
   position: relative;
 }
@@ -658,10 +696,10 @@ input[type='checkbox']:checked:after {
   margin-left: 10px;
   background: none;
   font-size: 11px;
-  font-family: "Merriweather Sans", sans-serif;
+  font-family: "IBM Plex Sans", sans-serif;
 }
 .tooltip .tooltip-inner {
-  background-color: #587573;
+  background-color: #00636A;
   border-radius: 0;
   text-align: left;
 }
@@ -669,7 +707,7 @@ input[type='checkbox']:checked:after {
   opacity: 1;
 }
 .tooltip.top .tooltip-arrow {
-  border-top-color: #587573;
+  border-top-color: #00636A;
 }
 .info-sign-big {
   font-size: 20px;
@@ -771,7 +809,7 @@ table.styled-row tr.table-row td {
   border-bottom: 1px solid #DDD;
 }
 table.styled-row tr.table-row td:first-child {
-  border-left: 4px solid #77CB7F;
+  border-left: 4px solid rgba(0, 138, 43, 0.6);
   padding-left: 5px;
 }
 table.styled-row tr.table-row td:last-child {
@@ -955,8 +993,8 @@ li.placeholder::before {
   border-bottom: 1px solid #e5e5e5;
 }
 .system-action-info {
-  background-color: #BFDDD2;
-  border: 1px solid #587573;
+  background-color: #E3EEEE;
+  border: 1px solid #00636A;
   color: black;
   margin-left: 0px;
   margin-right: 0px;
@@ -1024,18 +1062,18 @@ li.placeholder::before {
   font-weight: 200;
 }
 .statistics-box {
-  background-color: #E6F1ED;
+  background-color: #E3EEEE;
   margin: 0px 0px 10px 0px;
   padding-top: 10px;
   font-size: 14px;
-  border: 1px solid #587573;
+  border: 1px solid #00636A;
   color: #333333;
   box-shadow: 1px 2px 4px 0 rgba(0, 0, 0, 0.5);
   min-height: 120px;
 }
 .statistics-box-header {
-  border: 1px solid #587573;
-  background-color: #587573;
+  border: 1px solid #00636A;
+  background-color: #00636A;
   font-size: 20px;
   padding: 4px 4px 4px 14px;
   color: white;
@@ -1061,7 +1099,7 @@ li.placeholder::before {
   text-align: center;
 }
 .to-accept-info {
-  background-color: #E6F1ED;
+  background-color: #E3EEEE;
   margin-left: 14px;
   margin-right: 14px;
   border: none;
@@ -1079,7 +1117,7 @@ li.placeholder::before {
 .reset-filter-button {
   float: right;
   padding-bottom: 1px;
-  padding-top: 3px;
+  padding-top: 1px;
   vertical-align: middle;
 }
 .panel {
@@ -1090,12 +1128,12 @@ li.placeholder::before {
   border-top-right-radius: 0;
 }
 .panel-info {
-  border-color: #95BFB7;
+  border-color: rgba(0, 99, 106, 0.3);
 }
 .panel > .panel-heading {
   color: white;
-  background-color: #587573;
-  border-color: #95BFB7;
+  background-color: #00636A;
+  border-color: rgba(0, 99, 106, 0.3);
 }
 .panel > .panel-heading.warning {
   color: #A94442;
@@ -1119,7 +1157,7 @@ li.placeholder::before {
   padding-left: 4px;
 }
 .shortcut-box {
-  color: #587573;
+  color: #00636A;
 }
 .competence-ranking-num {
   font-size: 12pt;
@@ -1155,18 +1193,18 @@ li.placeholder::before {
   text-decoration: none;
 }
 .navbar-default .navbar-nav > li > a:hover {
-  color: #82A7A0;
-  box-shadow: inset 0 -3px 0 #82A7A0;
+  color: #00636A;
+  box-shadow: inset 0 -3px 0 #00636A;
 }
 .navbar-default .navbar-nav > li > a:active {
-  color: #587573;
-  box-shadow: inset 0 -3px 0 #587573;
+  color: #00636A;
+  box-shadow: inset 0 -3px 0 #00636A;
 }
 .navbar-default .navbar-brand {
   color: black;
 }
 ul.pagination > li.paginate_button > a {
-  color: #587573;
+  color: #00636A;
   border-radius: 0;
 }
 ul.pagination > li.paginate_button.disabled > a {
@@ -1174,8 +1212,8 @@ ul.pagination > li.paginate_button.disabled > a {
 }
 ul.pagination > li.paginate_button.active > a {
   color: white;
-  background-color: #82A7A0;
-  border-color: #82A7A0;
+  background-color: rgba(0, 99, 106, 0.6);
+  border-color: rgba(0, 99, 106, 0.6);
 }
 .modal-content {
   border-radius: 0;
@@ -1186,8 +1224,8 @@ ul.pagination > li.paginate_button.active > a {
   width: 30%;
 }
 .panel-heading {
-  background-color: #587573;
-  border-color: #587573;
+  background-color: #00636A;
+  border-color: #00636A;
 }
 .detail-price-info {
   background-color: #F1F4F2;
@@ -1214,7 +1252,7 @@ ul.pagination > li.paginate_button.active > a {
   margin-top: -12px;
 }
 .login {
-  background-color: #82A7A0;
+  background-color: #E3EEEE;
   padding-bottom: 80px;
 }
 .login-div-logo {
@@ -1241,7 +1279,7 @@ ul.pagination > li.paginate_button.active > a {
 }
 .welcome-info {
   color: white;
-  background-color: #587573;
+  background-color: #00636A;
   padding: 30px 20px 12px 20px;
 }
 .welcome-info a {
@@ -1334,8 +1372,8 @@ ul.pagination > li.paginate_button.active > a {
   padding: 0px;
 }
 .btn-logout:hover {
-  color: #82A7A0;
-  box-shadow: inset 0 -3px 0 #82A7A0;
+  color: #00636A;
+  box-shadow: inset 0 -3px 0 #00636A;
 }
 .list-header {
   font-size: 20px;
@@ -1402,7 +1440,7 @@ ul.pagination > li.paginate_button.active > a {
   font-weight: normal;
 }
 .startlist-subrow-red {
-  color: #E45C5C;
+  color: #DF5721;
   font-size: 12px;
   vertical-align: bottom;
 }
@@ -1415,11 +1453,11 @@ ul.pagination > li.paginate_button.active > a {
   padding-left: 5px;
 }
 .red-border-left {
-  border-left: 4px solid #E45C5C;
+  border-left: 4px solid #DF5721;
   padding-left: 5px;
 }
 .green-border-left {
-  border-left: 4px solid #77CB7F;
+  border-left: 4px solid rgba(0, 138, 43, 0.6);
   padding-left: 5px;
 }
 .yellow-border-left {
@@ -1447,7 +1485,7 @@ ul.pagination > li.paginate_button.active > a {
   border-top: 1px solid #DDD;
 }
 .small-red-border-left {
-  border-left: 2px solid #E45C5C;
+  border-left: 2px solid #DF5721;
   padding-left: 4px;
 }
 .ajax-listing table,
@@ -1474,7 +1512,7 @@ table.styled-listing tbody > tr td:first-child {
   font-weight: normal;
 }
 .sorting:hover {
-  background-color: #E6F1ED;
+  background-color: rgba(0, 99, 106, 0.4);
 }
 .sorting_asc,
 .sorting_desc {
@@ -1482,16 +1520,16 @@ table.styled-listing tbody > tr td:first-child {
 }
 .sorting_asc:hover,
 .sorting_desc:hover {
-  background-color: #BFDDD2;
+  background-color: rgba(0, 99, 106, 0.4);
 }
 .sorting:after {
   opacity: 1 !important;
-  color: #82A7A0;
+  color: rgba(0, 99, 106, 0.4);
 }
 .sorting_asc:after,
 .sorting_desc:after {
   opacity: 1 !important;
-  color: #587573;
+  color: #00636A;
 }
 .loading-text {
   font-size: 24px;
@@ -1580,7 +1618,7 @@ table.styled-listing tbody > tr td:first-child {
   padding-right: 0px;
 }
 .dropdown-menu > li > a:hover {
-  color: #82A7A0;
+  color: #00636A;
   background-color: white;
   text-decoration: underline;
 }
@@ -1646,16 +1684,16 @@ table.styled-listing tbody > tr td:first-child {
 }
 .form-entry-help {
   font-size: 15px;
-  color: #82A7A0;
+  color: rgba(0, 99, 106, 0.6);
   cursor: help;
   position: relative;
 }
 .environment-banner {
   position: absolute;
-  font-size: 16px;
-  top: -3px;
-  left: 80px;
-  width: 110px;
+  font-size: 14px;
+  top: -4px;
+  left: 44px;
+  width: 75px;
   text-align: center;
 }
 .environment-stripe {
@@ -1668,8 +1706,10 @@ table.styled-listing tbody > tr td:first-child {
 .order-header-contract-info {
   text-align: center;
   font-size: 12px;
-  color: #333333;
+  color: #767676;
   letter-spacing: 1.8px;
+  margin-left: -40px;
+  margin-right: 50px;
 }
 .breadcrumb {
   background-color: white;
@@ -1698,7 +1738,7 @@ ol.breadcrumb > li + li:before {
   padding-left: 10px;
 }
 .faq-row:hover {
-  background-color: #E6F1ED;
+  background-color: #E3EEEE;
 }
 .min-date-width {
   min-width: 90px;
@@ -1727,6 +1767,10 @@ ol.breadcrumb > li + li:before {
 }
 .order-print-header {
   padding: 5px;
+  width: 100%;
+}
+.order-print-buttons {
+  padding: 25px;
   width: 100%;
 }
 .order-print-table-header {
@@ -1773,7 +1817,7 @@ div.pricing-position-sticky {
 div.form-group > div.detail-text > pre {
   background-color: transparent;
   border: 0px;
-  font-family: "Merriweather Sans", sans-serif;
+  font-family: "IBM Plex Sans", sans-serif;
 }
 div.highlight-information.form-group > .detail-text,
 div.form-group.highlight-information > .detail-text {

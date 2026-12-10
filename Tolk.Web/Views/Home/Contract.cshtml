@@ -1,4 +1,5 @@
-﻿@{
+﻿@using Tolk.BusinessLogic;
+@{
     ViewData["Title"] = "Om ramavtalet";
 }
 <section aria-label="@ViewData["Title"]">
@@ -6,7 +7,7 @@
     <div class="row">
         <div class="col-sm-12">
             <p>
-                Ramavtalen för tolkförmedlingstjänster kan nyttjas av statliga myndigheter, samt offentligt styrda organ som lämnat bekräftelse (fullmakt).
+                {@Constants.SystemContractName} kan nyttjas av statliga myndigheter, samt offentligt styrda organ som lämnat bekräftelse (fullmakt).
             </p>
             <p>
                 Ramavtalen omfattar förmedling och genomförande av tolktjänster.

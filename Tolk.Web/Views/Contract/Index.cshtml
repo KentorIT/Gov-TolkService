@@ -4,7 +4,7 @@
 @using Tolk.BusinessLogic.Enums;
 @inject IOptions<Tolk.BusinessLogic.Helpers.TolkOptions> Options
 @{
-    ViewData["Title"] = $"Om ramavtalet för tolkförmedlingstjänster {Model?.AgreementNumber}";
+    ViewData["Title"] = $"Om {Constants.SystemContractName} {Model?.AgreementNumber}";
 }
 <section aria-label="@ViewData["Title"]">
     <h1>@ViewData["Title"]</h1>

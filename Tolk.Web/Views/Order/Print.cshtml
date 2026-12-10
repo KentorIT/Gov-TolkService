@@ -10,7 +10,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Tolk.Web</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
         <link rel="stylesheet" href="~/css/site.css" />
@@ -37,10 +37,10 @@
                 <table class="order-print-table">
                     <tr class="order-print-header">
                         <td class="logo-td-width">
-                            <img src="~/images/SIC_logo_original_pos.png" alt="Logotyp Statens inköpscentral" width="120" />
+                            <img src="~/images/uhm_logo.svg" typeof="image/svg+xml" alt="Logotyp Upphandlingsmyndigheten" width="120" />
                         </td>
                         <td class="order-header-contract-info">
-                            Avrop från ramavtal för tolkförmedlingstjänster @Model.ActiveRequest.FrameworkAgreementNumberOnCreated
+                            Avrop från @Constants.SystemContractName @Model.ActiveRequest.FrameworkAgreementNumberOnCreated
                         </td>
                     </tr>
                 </table>
@@ -246,8 +246,10 @@
                 </div>
             </div>
             <br />
-            <a class="btn btn-primary btn-large do-not-check-dirty pull-left" href="@Url.Action("View", new { id = Model.OrderId })"><span class="center-glyphicon glyphicon glyphicon-triangle-left"></span> Gå till bokning</a>
-            <a onclick="window.print();" class="btn btn-primary btn-large do-not-check-dirty pull-right" href="#"> Skriv ut &nbsp;&nbsp; <span class="center-glyphicon glyphicon glyphicon-print"></span></a>
+            <div class="order-print-buttons">
+                <a class="btn btn-primary btn-large do-not-check-dirty pull-left" href="@Url.Action("View", new { id = Model.OrderId })"><span class="center-glyphicon glyphicon glyphicon-triangle-left"></span> Gå till bokning</a>
+                <a onclick="window.print();" class="btn btn-primary btn-large do-not-check-dirty pull-right" href="#"> Skriv ut &nbsp;&nbsp; <span class="center-glyphicon glyphicon glyphicon-print"></span></a>
+            </div>
             <br />
             <br />
             <br />

@@ -1,6 +1,6 @@
-# Avropstjänst för tolkar
+# Avropstjänst Tolk
 
-Detta är en avropstjänst för tolkar. Tjänsten är utvecklad för Statens inköpscentral och Sveriges myndigheter kan här igenom avropa tolk.
+Detta är en avropstjänst för tolkar. Tjänsten är utvecklad för Upphandlingsmyndigheten och Sveriges myndigheter kan här igenom avropa tolk.
 
 ## Utvecklingsmiljö
 - Visual Studio 2026 

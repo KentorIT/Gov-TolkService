@@ -71,8 +71,8 @@ namespace Tolk.Web.Api
 
                 document.PostProcess = postProcess =>
                 {
-                    postProcess.Info.Description = "Detta är en beskrivning av Tolkavropstjänstens API för förmedlingar.";
-                    postProcess.Info.Title = "Tolkavropstjänstens API för förmedlingar.";
+                    postProcess.Info.Description = $"Detta är en beskrivning av {BusinessLogic.Constants.SystemContractName}s API för förmedlingar.";
+                    postProcess.Info.Title = $"{BusinessLogic.Constants.SystemContractName}s API för förmedlingar.";
                 };
             });
         }

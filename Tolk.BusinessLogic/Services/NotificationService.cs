@@ -2043,7 +2043,7 @@ Sammanställning:
                 frameworkAgreementNumber = string.Empty;
                 _logger.LogWarning("Email is missing it's frameworkAgreementnumber and it was expected, NotificationType:{notificationType}", notificationType.ToString());
             }
-            string contractInfo = $"Avrop från ramavtal för tolkförmedlingstjänster {frameworkAgreementNumber}";
+            string contractInfo = $"Avrop från {Constants.SystemContractName} {frameworkAgreementNumber}";
 
             foreach (string recipient in recipients)
             {

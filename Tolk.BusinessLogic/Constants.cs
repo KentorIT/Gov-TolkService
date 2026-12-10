@@ -2,7 +2,8 @@
 {
     public static class Constants
     {
-        public static readonly string SystemName = "Avropstjänst för tolkar";
+        public static readonly string SystemName = "Avropstjänst Tolk";
+        public static readonly string SystemContractName = "Ramavtal Tolkförmedlingstjänster";
         public static readonly string SelectNoUnit = "Koppla inte till någon enhet";
         public const int NewInterpreterId = -1;
         public const int DeclineInterpreterId = -2;

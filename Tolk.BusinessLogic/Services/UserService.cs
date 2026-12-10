@@ -754,7 +754,7 @@ kommer därför att inaktiveras om <b>{daysUntilDeactivation}</b> dagar.
 
 För att undvika att kontot inaktiveras behöver du logga in i tjänsten på länken här:
 
-<div>{HtmlHelper.GetButtonDefaultLargeTag(_options.PublicOrigin.AsUri(), "Tolkavropstjänsten")}</div>
+<div>{HtmlHelper.GetButtonDefaultLargeTag(_options.PublicOrigin.AsUri(), Constants.SystemName)}</div>
 
 Om det inte fungerar att klicka på länken så klistra in länken nedan i en webbläsare:
 
