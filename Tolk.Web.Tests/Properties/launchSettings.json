@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Tolk.Web.Tests": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:50248;http://localhost:50249"
+    }
+  }
+}
